@@ -2,7 +2,8 @@
 
 The web version of the ePerfuma perfume shop app, using the same colours, fonts and photos.
 Built with Next.js, Tailwind CSS, react-hook-form and class-validator.
-There is no backend: a valid form shows `alert("Ready to send to backend")`.
+There is no backend: signing in or signing up goes straight to the homepage, and a valid
+forgot password form shows `alert("Ready to send to backend")`.
 
 ## Run it
 

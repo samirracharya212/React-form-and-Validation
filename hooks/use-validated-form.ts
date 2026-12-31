@@ -27,11 +27,12 @@ export function useValidatedForm<Fields extends FieldValues>(
 
   // handleSubmit calls this function only when every rule passes.
   const submit = form.handleSubmit(() => {
-    alert("Ready to send to backend");
     form.reset();
     if (signsIn) {
       signIn();
       router.push("/");
+    } else {
+      alert("Ready to send to backend");
     }
   });
 
