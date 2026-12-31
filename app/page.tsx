@@ -1,69 +1,88 @@
 import Image from "next/image";
+import { AccountLinks } from "@/components/account-links";
+import { PerfumeCard } from "@/components/perfume-card";
+import { bestsellers, formatPrice, morePerfumes, nauticaVoyage, sauvage } from "@/data/perfumes";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-10">
+        <p className="wordmark text-3xl">ePerfuma</p>
+        <nav aria-label="Main" className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
+          <a href="#perfumes" className="hidden py-3 underline-offset-4 hover:underline sm:block">
+            Perfumes
+          </a>
+          <AccountLinks />
+        </nav>
+      </header>
+
+      <main>
+        <section className="mx-auto grid max-w-7xl items-center gap-10 pt-6 lg:grid-cols-2 lg:pt-0 lg:pl-10">
+          <div className="px-5 lg:px-0">
+            <h1 className="text-5xl sm:text-6xl xl:text-7xl">
+              Scents that sit <em className="block">close to the skin.</em>
+            </h1>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
+              Small-batch eau de parfum, made in 30, 50 and 100 ml.
+            </p>
+            <a href="#perfumes" className="button button-cream mt-8 w-full sm:w-auto">
+              Shop all perfumes
+            </a>
+          </div>
+          <div className="relative h-[380px] sm:h-[480px] lg:h-[600px]">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={sauvage.photo}
+              alt="A box of Sauvage on a wooden table"
+              fill
+              preload
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+        </section>
+
+        <div id="perfumes" className="bg-page">
+          <div className="mx-auto max-w-7xl space-y-16 px-5 py-14 lg:px-10 lg:py-20">
+            <section>
+              <h2 className="text-4xl">Bestsellers</h2>
+              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+                {bestsellers.map((perfume) => (
+                  <PerfumeCard key={perfume.name} perfume={perfume} />
+                ))}
+                {/* The wide card fills the other half of the row on large screens. */}
+                <article className="col-span-2 grid grid-cols-2 bg-card">
+                  <div className="self-end p-5 lg:p-8">
+                    <h3 className="text-3xl lg:text-4xl">{nauticaVoyage.name}</h3>
+                    <p className="mt-1 text-muted">{formatPrice(nauticaVoyage.price)}</p>
+                  </div>
+                  <div className="relative min-h-56">
+                    <Image
+                      src={nauticaVoyage.photo}
+                      alt="Nautica Voyage bottle beside its box"
+                      fill
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      className="object-cover object-left"
+                    />
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-4xl">More perfumes</h2>
+              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+                {morePerfumes.map((perfume) => (
+                  <PerfumeCard key={perfume.name} perfume={perfume} />
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </main>
-    </div>
+
+      <footer className="mx-auto max-w-7xl px-5 py-8 lg:px-10">
+        <p className="wordmark text-2xl">ePerfuma</p>
+      </footer>
+    </>
   );
 }
