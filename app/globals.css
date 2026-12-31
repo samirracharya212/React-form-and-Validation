@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Colours from the mobile app (lib/utils/app_color.dart).
+   Each --color-x here becomes bg-x, text-x and border-x. */
+@theme {
+  --color-sand: #d8c4a6; /* header, hero and account pages */
+  --color-page: #e5e1dc; /* product sections */
+  --color-card: #e6dbc3;
+  --color-cream: #f6f0e7; /* main buttons */
+  --color-ink: #2a1c15;
+  --color-muted: #5f4f49;
+  --color-line: #7d6a55; /* field underlines; the app's border, darkened to show on screens */
+  --color-error: #8f2519;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wordmark {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .button {
+    @apply inline-flex min-h-[54px] cursor-pointer items-center justify-center px-8 text-[13px] font-semibold tracking-wider uppercase transition-colors;
+  }
+  .button-cream {
+    @apply bg-cream hover:bg-white;
+  }
+  .button-outline {
+    @apply border border-line hover:border-ink hover:bg-cream/40;
+  }
+  .text-link {
+    @apply font-semibold underline underline-offset-4 hover:decoration-2;
+  }
 }
