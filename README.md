@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ePerfuma web
 
-## Getting Started
+The web version of the ePerfuma perfume shop app, using the same colours, fonts and photos.
+Built with Next.js, Tailwind CSS, react-hook-form and class-validator.
+There is no backend: a valid form shows `alert("Ready to send to backend")`.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL                | What it is      |
+| ------------------ | --------------- |
+| `/`                | Homepage        |
+| `/register`        | Create account  |
+| `/login`           | Sign in         |
+| `/forget-password` | Ask for a reset |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it fits together
 
-## Learn More
+- `app/(account)/layout.tsx`: the layout shared by the three form pages
+- `validation/account.ts`: one class per form, with its fields and rules
+- `validation/same-as.ts`: custom rule that compares two fields
+- `hooks/use-validated-form.ts`: connects the rules to react-hook-form
+- `hooks/use-demo-session.ts`: pretend login behind the "Log out" button, for show only
+- `components/field.tsx`: label, input or dropdown, and error message
+- `data/perfumes.ts`: sample products
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Photo credits are in `public/perfumes/CREDITS.md`.
